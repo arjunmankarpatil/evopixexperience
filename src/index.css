@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #164830;
+    color: #1a1816;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Architectural Cutting Mat Grid */
+.cutting-mat-surface {
+  background-color: #1e5c3c;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(64, 145, 97, 0.24) 0%, rgba(16, 56, 35, 0.55) 100%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    14px 14px,
+    14px 14px,
+    70px 70px,
+    70px 70px;
+}
+
+/* Subtle organic paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.038) 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+}
+
+.paper-grain-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.7px, transparent 0.7px);
+  background-size: 10px 10px;
+}
+
+/* Book 3D Perspective & Spine Shadows */
+.book-stage {
+  perspective: 2400px;
+  perspective-origin: 50% 50%;
+}
+
+.book-leaf-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+/* Realistic center gutter shadow on two-page spreads */
+.gutter-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.08) 18px,
+    rgba(0, 0, 0, 0.02) 44px,
+    transparent 72px
+  );
+}
+
+.gutter-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.07) 18px,
+    rgba(0, 0, 0, 0.015) 44px,
+    transparent 72px
+  );
+}
+
+/* Vertical perforated edge lettering like the reference spread */
+.vertical-perforated-text {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.22em;
+}
+
+/* Gentle organic sway for dappled tree leaf shadows */
+@keyframes leafBreeze {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -6px, 0) rotate(0.8deg) scale(1.015);
+  }
+}
+
+.leaf-shadow-sway {
+  animation: leafBreeze 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-shadow-sway {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars inside dense editorial pages on short viewports */
+.page-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.page-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.page-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 4px;
+}

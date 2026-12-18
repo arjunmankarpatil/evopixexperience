@@ -1,0 +1,6 @@
+{
+  "name": "EvoPix — Interactive Feature Book",
+  "description": "An interactive, swipeable editorial book showcasing EvoPix (evopix.in), the offline Photoshop-style photo editor and design studio for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
